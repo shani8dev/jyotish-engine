@@ -11,15 +11,18 @@ references (`tests/test_kundali_positions.py`, `tests/data/`).
 
 ## Use
 
-Each tool takes arguments and prints JSON, so any UI can call it:
+Each tool takes arguments and prints JSON (`python3 <tool> ...`), so any UI
+can call it:
 
 | Tool | What it answers |
 |---|---|
-| `kundali.py` | panchang, birth chart and every named calculation (`run <action> ...`) |
-| `kundali_engine.py` | the engine's grouped actions |
+| `kundali.py` | panchang, birth chart, sections, data and matching; every named calculation through `run <action> ...` |
 | `kundali_forecast.py` | hard days ahead for a saved chart |
 | `panchang_times.py` | the day's timings (muhurtas, kaals) |
-| `astronomy.py` | positions and the chart itself |
+
+`astronomy.py` (positions, the chart) and `kundali_engine.py` (the grouped
+actions) are the modules behind them; the `jyotish_*.py` files are the
+classical-text rule sets.
 
 `make install` puts them in `/usr/lib/jyotish-engine/`. Chrono Shell's
 Kundali app is one client (it runs these tools; set `SHANI_KUNDALI_TOOL`,

@@ -1,7 +1,7 @@
 PREFIX ?= /usr
 LIBDIR = $(DESTDIR)$(PREFIX)/lib/jyotish-engine
-# The commands a UI runs (argv in, JSON out); the rest are their modules.
-TOOLS = kundali.py kundali_engine.py kundali_forecast.py panchang_times.py astronomy.py
+# The tools with a shebang (a UI runs every tool as `python3 <tool>`).
+TOOLS = kundali.py kundali_forecast.py
 
 all:
 
