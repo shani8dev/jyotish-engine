@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 import panchang_times as pt  # noqa: E402
 
 
@@ -330,7 +330,7 @@ def test_illumination_phase_and_percent(d, phase):
 
 
 def test_cli_prints_one_json_object_and_errors_without_traceback():
-    script = str(ROOT / "bridge" / "panchang_times.py")
+    script = str(ROOT / "jyotish" / "panchang_times.py")
     good = subprocess.run(
         [sys.executable, script, "2026-10-19", "18.5204", "73.8567", "Asia/Kolkata"],
         capture_output=True,

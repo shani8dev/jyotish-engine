@@ -9,7 +9,7 @@ from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 
 import jyotish_phaladeepika as jp  # noqa: E402
 

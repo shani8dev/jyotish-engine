@@ -1,4 +1,4 @@
-"""bridge/kundali.py: the panchang and birth-chart bridge.
+"""jyotish/kundali.py: the panchang and birth-chart bridge.
 
 The astronomy module it needs is shani-chronoa's and is not in the test image,
 so what is pinned here is what the bridge does around it: it must say so
@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 
 import kundali  # noqa: E402
 
@@ -96,7 +96,7 @@ def test_panchang_returns_what_the_module_said(astro):
 def test_missing_arguments_are_an_error_not_a_trip_to_new_delhi():
     import subprocess
 
-    tool = [sys.executable, str(ROOT / "bridge/kundali.py")]
+    tool = [sys.executable, str(ROOT / "jyotish/kundali.py")]
     for args in (
         ["panchang"],
         ["panchang", "2024-01-01"],
@@ -116,7 +116,7 @@ def test_the_command_line_returns_a_chart_section():
     out = subprocess.run(
         [
             sys.executable,
-            str(ROOT / "bridge/kundali.py"),
+            str(ROOT / "jyotish/kundali.py"),
             "details",
             "nakshatra",
             "1990-01-01T12:00:00Z",
@@ -139,7 +139,7 @@ def test_the_command_line_answers_json_with_all_arguments():
     out = subprocess.run(
         [
             sys.executable,
-            str(ROOT / "bridge/kundali.py"),
+            str(ROOT / "jyotish/kundali.py"),
             "panchang",
             "2024-01-01",
             "28.6",

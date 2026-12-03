@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 
 import astronomy  # noqa: E402
 import kundali  # noqa: E402
@@ -133,7 +133,7 @@ def test_cli_kundali_returns_the_combined_report():
     result = subprocess.run(
         [
             sys.executable,
-            str(ROOT / "bridge" / "kundali.py"),
+            str(ROOT / "jyotish" / "kundali.py"),
             "kundali",
             BIRTH[0],
             str(BIRTH[1]),

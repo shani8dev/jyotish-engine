@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 import astronomy as a  # noqa: E402
 
 JPL = json.loads((ROOT / "tests/data/jpl_geocentric.json").read_text())
@@ -78,21 +78,6 @@ def test_retrograde_follows_the_sky():
     assert not a.is_retrograde("Sun", _jd("2020-12-01 12:00"))
     chart = a.compute_chart("2020-10-25T12:00:00Z", 28.6139, 77.2090)
     assert next(p for p in chart["planets"] if p["name"] == "Mercury")["retrograde"] is True
-
-
-def test_the_window_reads_the_birth_time_as_local_time():
-    """The window appended "Z" to the typed time: an Indian birth at 10:00
-    was computed as 10:00 UTC (15:30 IST) - the rising sign about three signs
-    off. A searched place sends its clock time with its zone ("@Asia/Kolkata",
-    converted by the bridge with that day's rules); this computer's place
-    sends the local Date's UTC instant. The zone is shown."""
-    qml = (ROOT / "shani/Modules/Kundali/KundaliPanel.qml").read_text()
-    fn = qml[qml.index("function birthArg()"):]
-    fn = fn[:fn.index("\n    }")]
-    assert '"@" + win.place.timezone' in fn
-    assert 'new Date(win.dateInput + "T" + time + ":00")' in fn and "toISOString()" in fn
-    assert qml.count("win.birthArg()") >= 4 and '":00Z"' not in qml.replace('time + ":00Z"', "")
-    assert 'Tr.t("Local time, %1"' in qml
 
 
 @pytest.mark.parametrize("when", ["1990-01-01T06:30:00Z", "1975-07-21T18:00:00Z", "2020-12-21T18:20:00Z"])

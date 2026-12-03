@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 import astronomy as a  # noqa: E402
 
 
@@ -74,7 +74,7 @@ def test_the_bridge_returns_lal_kitab_as_data():
     out = sp.run(
         [
             sys.executable,
-            str(ROOT / "bridge/kundali.py"),
+            str(ROOT / "jyotish/kundali.py"),
             "data",
             "lalkitab",
             "1990-01-01T12:00@Asia/Kolkata",

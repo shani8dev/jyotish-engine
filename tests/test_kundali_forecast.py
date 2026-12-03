@@ -13,7 +13,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 import astronomy as a  # noqa: E402
 import kundali_forecast as f  # noqa: E402
 
@@ -69,11 +69,11 @@ def test_a_period_that_begins_inside_the_days_is_listed():
 
 
 def test_the_bridge_answers_json():
-    r = subprocess.run([sys.executable, str(ROOT / "bridge/kundali_forecast.py"), BIRTH[0], str(BIRTH[1]),
+    r = subprocess.run([sys.executable, str(ROOT / "jyotish/kundali_forecast.py"), BIRTH[0], str(BIRTH[1]),
                         str(BIRTH[2]), "2026-11-26", "7"], capture_output=True, text=True, timeout=60)
     data = json.loads(r.stdout)
     assert r.returncode == 0 and len(data["days"]) == 7 and "now" in data
-    r = subprocess.run([sys.executable, str(ROOT / "bridge/kundali_forecast.py")], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(ROOT / "jyotish/kundali_forecast.py")], capture_output=True, text=True)
     assert r.returncode == 2 and "usage" in json.loads(r.stdout)["error"]
 
 

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 
 import astronomy  # noqa: E402
 import kundali  # noqa: E402
@@ -79,11 +79,11 @@ def fake_astro():
 
 def test_astronomy_is_local_and_has_no_chronoa_shim():
     """The calculator now imports the astronomy module moved into bridge/."""
-    assert (ROOT / "bridge" / "astronomy.py").is_file()
+    assert (ROOT / "jyotish" / "astronomy.py").is_file()
     assert kundali.astronomy is astronomy
     assert callable(astronomy.compute_panchang)
     assert callable(astronomy.compute_full_chart_v2)
-    bridge = (ROOT / "bridge" / "kundali.py").read_text(encoding="utf-8")
+    bridge = (ROOT / "jyotish" / "kundali.py").read_text(encoding="utf-8")
     assert "shani_chronoa" not in bridge
     assert "/usr/lib/shani-chronoa" not in bridge
     assert "importlib" not in bridge
@@ -91,7 +91,7 @@ def test_astronomy_is_local_and_has_no_chronoa_shim():
 
 def test_engine_is_a_plain_module():
     """No skill registration or shani-chronoa import survives the move."""
-    source = (ROOT / "bridge" / "kundali_engine.py").read_text(encoding="utf-8")
+    source = (ROOT / "jyotish" / "kundali_engine.py").read_text(encoding="utf-8")
     assert "Skill(" not in source
     assert "SCHEMA" not in source
     assert "from shani_chronoa" not in source
@@ -238,7 +238,7 @@ def test_the_cli_still_writes_json():
     out = subprocess.run(
         [
             sys.executable,
-            str(ROOT / "bridge/kundali.py"),
+            str(ROOT / "jyotish/kundali.py"),
             "panchang",
             "2024-01-01",
             "28.6",

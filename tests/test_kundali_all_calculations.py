@@ -17,10 +17,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 import kundali_engine as k  # noqa: E402
 
-BRIDGE = ROOT / "bridge/kundali.py"
+BRIDGE = ROOT / "jyotish/kundali.py"
 BIRTH = ("1990-01-01T12:00@Asia/Kolkata", "18.5204", "73.8567")   # Pune, local time
 
 
@@ -34,7 +34,7 @@ def test_none_of_the_restored_calculations_is_missing():
 
 
 def test_the_catalogue_and_the_engine_agree():
-    src = (ROOT / "bridge/kundali_engine.py").read_text()
+    src = (ROOT / "jyotish/kundali_engine.py").read_text()
     handled = set(re.findall(r'    if action == "([a-z_]+)"', src)) - {"panchang", "dasha"}
     assert handled == set(k.ACTIONS)
 

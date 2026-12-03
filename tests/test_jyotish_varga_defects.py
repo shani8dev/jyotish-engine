@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 
 import jyotish_varga_defects as vd  # noqa: E402
 
@@ -43,7 +43,7 @@ def chart(planets, lagna="Aries", ascendant=None):
 
 
 def test_module_uses_only_stdlib():
-    tree = ast.parse((ROOT / "bridge" / "jyotish_varga_defects.py").read_text())
+    tree = ast.parse((ROOT / "jyotish" / "jyotish_varga_defects.py").read_text())
     imported = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):

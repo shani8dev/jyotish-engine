@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 
 import astronomy as a  # noqa: E402
 
@@ -83,7 +83,7 @@ def test_chart_carries_classical_doshas():
 
 
 def test_classicaldoshas_bridge_action():
-    bridge = ROOT / "bridge" / "kundali.py"
+    bridge = ROOT / "jyotish" / "kundali.py"
     birth = ("1990-01-01T06:30:00Z", "18.5204", "73.8567")
     result = subprocess.run(
         [sys.executable, str(bridge), "run", "classicaldoshas", *birth],

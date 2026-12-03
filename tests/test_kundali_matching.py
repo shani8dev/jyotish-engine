@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "bridge"))
+sys.path.insert(0, str(ROOT / "jyotish"))
 import astronomy as a  # noqa: E402
 
 
@@ -167,7 +167,7 @@ def test_the_bridge_returns_json_data_for_matching():
     import json
     import subprocess as sp
 
-    tool = [sys.executable, str(ROOT / "bridge/kundali.py")]
+    tool = [sys.executable, str(ROOT / "jyotish/kundali.py")]
     first = ["1990-01-01T12:00@Asia/Kolkata", "18.5204", "73.8567"]
     second = ["1991-02-02T13:00@Asia/Kolkata", "18.5204", "73.8567"]
 
