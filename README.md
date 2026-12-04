@@ -9,6 +9,11 @@ and forecasts.
 Positions are tested against stored JPL Horizons and Swiss Ephemeris
 references (`tests/test_kundali_positions.py`, `tests/data/`).
 
+<img src="docs/screenshots/kundali-panel.webp" alt="A birth chart in Chrono Shell's Kundali panel" width="720">
+
+*A chart drawn by Chrono Shell's Kundali panel, which runs on this engine
+(captured in the shell's dev harness).*
+
 ## Use
 
 Each tool takes arguments and prints JSON (`python3 <tool> ...`), so any UI
