@@ -1,7 +1,7 @@
 PREFIX ?= /usr
 LIBDIR = $(DESTDIR)$(PREFIX)/lib/jyotish-engine
 # The tools with a shebang (a UI runs every tool as `python3 <tool>`).
-TOOLS = kundali.py kundali_forecast.py
+TOOLS = kundali.py kundali_forecast.py kundali_outlook_cli.py
 
 all:
 

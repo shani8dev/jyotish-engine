@@ -34,9 +34,9 @@ NATURE_CAVEAT = (
 
 GEMSTONE_CAVEAT = (
     "Caveat: gemstones are a traditional Jyotish remedy, not medical, legal "
-    "or financial advice. Confirm the lagna, the running dasha and the "
-    "planet's strength with a qualified astrologer before wearing any stone. "
-    "Use mantra and charity, never a gemstone, for a functional malefic."
+    "or financial advice. This lookup follows the strengthening school using "
+    "lagna and dasha lord. Chart condition, house links and strength require "
+    "a separate reading. Other traditions use gems for propitiation."
 )
 
 GEMSTONES = {
@@ -351,19 +351,18 @@ def gem_for(planet, lagna_sign):
 def gem_recommendation(lagna_sign, dasha_lord):
     """Gemstone recommendation for the running dasha lord and its lagna.
 
-    Returns a dict with ``gem``, ``action``, ``remedy``, the caveat and source
-    tags. Benefic lords are strengthened with their stone; malefic lords are
-    appeased with mantra and charity, never a gemstone.
+    Uses the strengthening-school convention for the existing lookup.
+    The result identifies a traditional association and proposed approach.
     """
     name = _lagna(lagna_sign)
     graha = _planet(dasha_lord)
     gem = gem_for(graha, name)
     if gem:
         action = "strengthen"
-        remedy = f"Wear {gem} for the {graha} dasha."
+        remedy = f"{gem.capitalize()} is the traditional strengthening association for {graha}."
     else:
         action = "appease"
-        remedy = f"Do not wear a gemstone for {graha}; use mantra and charity."
+        remedy = f"Mantra and charity are traditional forms of propitiation for {graha}."
     return {
         "lagna": name,
         "dasha_lord": graha,
@@ -371,6 +370,9 @@ def gem_recommendation(lagna_sign, dasha_lord):
         "gem": gem,
         "action": action,
         "remedy": remedy,
+        "school": "strengthening",
+        "changes_strength_score": False,
+        "changes_functional_role": False,
         "source": SOURCE_GEMS,
         "source_tags": [SOURCE_RAMAN, "VedicPlanet", "classical ratna pairings"],
         "caveat": GEMSTONE_CAVEAT,

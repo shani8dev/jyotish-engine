@@ -126,7 +126,7 @@ def test_gem_recommendation_for_benefic_dasha_lord():
     assert rec["gem"] == "yellow sapphire"
     assert rec["action"] == "strengthen"
     assert rec["functional_benefic"] is True
-    assert "yellow sapphire" in rec["remedy"]
+    assert "yellow sapphire" in rec["remedy"].lower()
     assert rec["caveat"].startswith("Caveat:")
     assert "not medical" in rec["caveat"]
     assert "Raman ch.XVII" in rec["source"]
@@ -137,8 +137,9 @@ def test_gem_recommendation_for_malefic_dasha_lord_never_gives_gem():
     assert rec["gem"] is None
     assert rec["action"] == "appease"
     assert rec["functional_benefic"] is False
-    assert "mantra and charity" in rec["remedy"]
-    assert "never a gemstone" in rec["caveat"]
+    assert "mantra and charity" in rec["remedy"].lower()
+    assert rec["school"] == "strengthening"
+    assert not rec["changes_strength_score"] and not rec["changes_functional_role"]
 
 
 def test_gem_recommendation_for_strict_yogakaraka():

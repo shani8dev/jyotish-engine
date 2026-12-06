@@ -2,7 +2,8 @@
 """The days ahead for a saved birth: the indications a Kundali reader looks at
 first, as data (the window and the notifications word them).
 
-    kundali_forecast.py BIRTH LAT LON [START] [DAYS]
+    kundali_forecast.py BIRTH LAT LON [START] [DAYS] [--indications] [--from-house=N]
+    kundali_forecast.py --outlook BIRTH LAT LON START END [--times HH:MM,...] [--format markdown|json]
         BIRTH  "1990-01-01T12:00@Asia/Kolkata" (or a UTC stamp)
         START  the first day, YYYY-MM-DD (default: today, this computer's date)
         DAYS   how many days (default 7, at most 60)
@@ -30,6 +31,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import astronomy
 import kundali_engine
+import kundali_indications
 
 TARAS = ["janma", "sampat", "vipat", "kshema", "pratyak", "sadhana", "naidhana", "mitra", "parama_mitra"]
 HARD_TARAS = {"vipat", "pratyak", "naidhana"}
@@ -61,7 +63,10 @@ def _periods(chart: dict, born: datetime) -> list:
     return out
 
 
-def forecast(birth: str, lat: float, lon: float, start: date | None = None, days: int = 7) -> dict:
+def forecast(birth: str, lat: float, lon: float, start: date | None = None, days: int = 7,
+             *, indications: bool = False, reference_house: int = 1) -> dict:
+    if not 1 <= reference_house <= 12:
+        raise ValueError("reference house must be between 1 and 12")
     stamp = kundali_engine.utc_instant(birth)
     if not stamp:
         return {"error": "missing birth date and time"}
@@ -83,7 +88,7 @@ def forecast(birth: str, lat: float, lon: float, start: date | None = None, days
             reasons.append({"code": "chandrashtama"})
         naks = [int(_sid("moon", _jd(t)) // (360 / 27)) % 27 for t in looks]
         taras = [TARAS[((n - birth_nak) % 27) % 9] for n in naks]
-        tara = max(set(taras), key=taras.count)      # the one that holds most of the day
+        tara = max(taras, key=taras.count)  # earliest sample breaks a tie
         if tara in HARD_TARAS:
             reasons.append({"code": "tara", "tara": tara})
         elif tara == "janma":
@@ -142,16 +147,32 @@ def forecast(birth: str, lat: float, lon: float, start: date | None = None, days
         "moon_sign": astronomy.SIGNS[moon_sign],
         "nakshatra": (moon.get("nakshatra") or {}).get("nakshatra", ""),
     }
-    return {"birth": stamp, "start": start.isoformat(), "days": out_days, "changes": changes, "now": status}
+    result = {"birth": stamp, "start": start.isoformat(), "days": out_days, "changes": changes, "now": status}
+    if indications or reference_house != 1:
+        result["indications"] = kundali_indications.forecast_indications(
+            birth, born, chart, lat, lon, start, days, reference_house)
+    return result
 
 
 def main(argv: list[str]) -> int:
+    if "--outlook" in argv[1:]:
+        from kundali_outlook_cli import main as outlook_main
+
+        return outlook_main([f"{argv[0]} --outlook", *(arg for arg in argv[1:] if arg != "--outlook")])
+    from_house_args = [arg for arg in argv[1:] if arg.startswith("--from-house=")]
+    indications = "--indications" in argv[1:] or bool(from_house_args)
+    argv = [arg for arg in argv if arg != "--indications" and arg not in from_house_args]
     if len(argv) < 4:
-        print(json.dumps({"error": "usage: kundali_forecast.py BIRTH LAT LON [START] [DAYS]"}))
+        print(json.dumps({"error": "usage: kundali_forecast.py BIRTH LAT LON [START] [DAYS] "
+                                   "[--indications] [--from-house=N], or use --outlook --help"}))
         return 2
     try:
+        if len(from_house_args) > 1:
+            raise ValueError("give only one reference house")
+        reference_house = int(from_house_args[0].split("=", 1)[1]) if from_house_args else 1
         start = date.fromisoformat(argv[4]) if len(argv) > 4 and argv[4] else None
-        result = forecast(argv[1], float(argv[2]), float(argv[3]), start, int(argv[5]) if len(argv) > 5 else 7)
+        result = forecast(argv[1], float(argv[2]), float(argv[3]), start, int(argv[5]) if len(argv) > 5 else 7,
+                          indications=indications, reference_house=reference_house)
     except Exception as exc:  # noqa: BLE001 - never a traceback to the UI
         result = {"error": f"{type(exc).__name__}: {exc}"}
     print(json.dumps(result, ensure_ascii=False))
